@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "active_support/core_ext/string/conversions"
+
 class Dionysus::Consumer::SynchronizableModel < SimpleDelegator
   attr_reader :config
   private :config
@@ -31,6 +33,7 @@ class Dionysus::Consumer::SynchronizableModel < SimpleDelegator
   # about a child it carries no timestamp for, and applying one would resurrect a child that a fresher
   # payload had already deleted. Refusing it is exactly what the old blanket `next` did.
   def advances_dionysus_state?(event_updated_at)
+    event_updated_at = event_updated_at.to_time(:utc) if event_updated_at.is_a?(String)
     return false if event_updated_at.nil?
 
     persist_with_dionysus?(event_updated_at) &&

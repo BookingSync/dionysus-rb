@@ -3,5 +3,5 @@
 module Dionysus
   module Version
   end
-  VERSION = "1.7.2"
+  VERSION = "1.7.3"
 end

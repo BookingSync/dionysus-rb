@@ -284,7 +284,7 @@ RSpec.describe "Money the consumer discarded along with the parent payload" do #
         synced_id: booking_id, synced_updated_at: projection_synced_at, paid_amount: "0.0"
       )
       EmbeddedChildrenPersistenceTest::DB.payments << EmbeddedChildrenPersistenceTest::BookingsPayment.new(
-        synced_id: payment_id, synced_booking_id: booking_id, synced_updated_at: child_synced_at,
+        synced_id: payment_id, synced_booking_id: booking_id, synced_updated_at: Time.parse(child_synced_at),
         synced_canceled_at: purged_at, amount: "500.0"
       )
     end

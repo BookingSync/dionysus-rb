@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+## [1.7.3]
+- Parse a string child timestamp before the stale-parent version check. `advances_dionysus_state?` compared a JSON string with a stored time using `==`, which never matches, so a stale parent payload could restore a canceled child whose version had not changed.
+
 ## [1.7.2]
 - Read the payload by either key form. 1.7.1 looked up `id` and `updated_at` as string keys, but a serializer may key its payload with symbols, so `repairable?` was false on every publish and the class stayed a silent no-op.
 
